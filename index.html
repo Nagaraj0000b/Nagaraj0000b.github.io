@@ -74,6 +74,23 @@ header.site.scrolled{border-bottom-color:var(--line)}
 .mobile-menu a{display:flex;justify-content:space-between;padding:13px 0;text-decoration:none;color:var(--ink-2);border-bottom:1px solid var(--line);font-weight:500}
 .mobile-menu a span{font-family:var(--mono);font-size:12px;color:var(--faint)}
 @media(max-width:920px){.nav-links,.local-time{display:none}.menu-btn{display:block}.nav-right{margin-left:auto}}
+@media(max-width:560px){
+  .nav-in{padding:0 16px;gap:12px;height:60px}
+  .brand-mark{width:30px;height:30px;font-size:12px}
+  .brand-name{font-size:18px}
+  .brand-role{display:none!important}
+  .nav-right{gap:10px}
+  .nav-right .btn-sm{padding:8px 13px;font-size:13px}
+  .menu-btn{padding:7px 12px}
+  .hero{padding-top:112px}
+  .hero h1{font-size:clamp(44px,12vw,54px)}
+  .hero-meta{flex-wrap:wrap}
+  .hero-meta div{flex:1 1 30%;min-width:0;padding:14px 12px 0 0;margin-right:12px}
+  .hero-meta div:last-child{padding-right:0;margin-right:0}
+  .hero-meta dd{font-size:14px}
+  .avail-chip{left:12px}
+  .portrait::before{inset:-10px 10px 10px -10px}
+}
 
 /* ---------- hero ---------- */
 .hero{padding:168px 0 84px;border-top:none;overflow:hidden}
@@ -165,7 +182,9 @@ header.site.scrolled{border-bottom-color:var(--line)}
 .visual-head{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .visual-head b{color:var(--ink);font-weight:600}
 .visual-cap{padding:12px 16px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);background:var(--paper)}
-.visual img{width:100%;aspect-ratio:4/3.4;object-fit:cover;object-fit:cover;object-position:top center}
+/* phone-frame presentation for the real app screenshot: full phone proportions, no banner crop */
+.phone-frame{max-width:360px;margin:0 auto;padding:12px;background:#1C1915;border-radius:30px;box-shadow:inset 0 0 0 1px #3A342B}
+.phone-frame img{display:block;width:100%;aspect-ratio:9/15.5;object-fit:cover;object-position:top center;border-radius:20px;background:#fff}
 /* check-in chat */
 .chat{padding:18px;display:flex;flex-direction:column;gap:12px;background:var(--paper)}
 .bubble{max-width:84%}
@@ -335,8 +354,8 @@ footer{background:var(--dark);color:var(--cream-dim);padding:72px 0 40px}
 <div class="stats" aria-label="Selected measured results">
   <div class="wrap">
     <div class="stats-grid">
-      <div class="stat reveal"><b><span data-count="600">0</span><span class="suffix">+</span></b><p>DSA problems solved, including 400+ on LeetCode</p><small>Practice, kept up daily</small></div>
-      <div class="stat reveal" data-delay="1"><b>~<span data-count="173600">0</span></b><p>GET ops/sec on Kvix, 0.12 ms median latency</p><small>redis-benchmark · WSL2</small></div>
+      <div class="stat reveal"><b><span data-count="600">600</span><span class="suffix">+</span></b><p>DSA problems solved, including 400+ on LeetCode</p><small>Practice, kept up daily</small></div>
+      <div class="stat reveal" data-delay="1"><b>~<span data-count="173600">173,600</span></b><p>GET ops/sec on Kvix, 0.12 ms median latency</p><small>redis-benchmark · WSL2</small></div>
       <div class="stat reveal" data-delay="2"><b>9.73M</b><p>stop passages processed in the Delhi bus pipeline</p><small>PostGIS map-matching</small></div>
       <div class="stat reveal" data-delay="2"><b>3</b><p>end-to-end products, shipped solo</p><small>Code + live site for each</small></div>
     </div>
@@ -429,7 +448,11 @@ footer{background:var(--dark);color:var(--cream-dim);padding:72px 0 40px}
       <article class="work-card work-card--rev reveal">
         <div class="work-visual">
           <div class="visual">
-            <img src="assets/app_arrivals_board.png" alt="Where Is My Bus stop board: arriving buses with arrival ranges and source badges" loading="lazy">
+            <div style="padding:18px 18px 6px">
+              <div class="phone-frame">
+                <img src="assets/app_arrivals_board.png" alt="Where Is My Bus stop board: arriving buses with arrival ranges and source badges" loading="lazy">
+              </div>
+            </div>
             <p class="visual-cap">Actual app — the stop board. Arrival ranges with source badges, as shipped.</p>
           </div>
         </div>
