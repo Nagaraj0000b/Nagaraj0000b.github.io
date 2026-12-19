@@ -1,508 +1,559 @@
-<!doctype html>
-<html lang="en" class="no-js">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#faf9f5">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nagaraj B — Software Engineer · IIIT Guwahati</title>
+<meta name="description" content="Nagaraj B — B.Tech CSE student at IIIT Guwahati building complete full-stack and mobile systems. Saarthi, Where Is My Bus and Kvix — shipped end to end, code and live sites public.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231C1915'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='bold' fill='%23F5EFE3' text-anchor='middle'%3ENB%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#FAF7F1; --paper-2:#F2EEE5; --card:#FFFDF8; --ink:#1C1915; --ink-2:#3D3830;
+  --muted:#6F695D; --faint:#9A937F; --line:#E1DACA; --line-2:#D3CCB9;
+  --accent:#A84E1F; --accent-dark:#8A3E13; --accent-soft:#F6E9DD; --good:#2E6B4F;
+  --dark:#171512; --dark-line:#3A342B; --cream:#F5EFE3; --cream-dim:#B9B0A0;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#fff}
+a{color:inherit}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--cream);padding:10px 16px;z-index:100;text-decoration:none;font-size:14px}
+.skip-link:focus{left:12px;top:12px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.2vw,42px);margin:14px 0 12px}
+h2 em,h1 em{font-style:italic;color:var(--accent)}
+.lead{color:var(--muted);font-size:18px;max-width:64ch}
+section{padding:88px 0;border-top:1px solid var(--line)}
+.sec-head{margin-bottom:44px;max-width:720px}
+.sec-head p.lead{margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:6px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,transform .15s;font-family:inherit}
+.btn-primary{background:var(--ink);color:var(--cream)}
+.btn-primary:hover{background:#000;transform:translateY(-1px)}
+.btn-ghost{border-color:var(--line-2);color:var(--ink);background:transparent}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-sm{padding:8px 14px;font-size:13.5px;border-radius:5px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 
-  <title>Nagaraj B — Backend systems, Android apps &amp; applied ML</title>
-  <meta name="description" content="Nagaraj B — final-year CSE undergrad at IIIT Guwahati. Backend systems, Android apps and applied ML. Available for internships from January 2027.">
-  <meta name="author" content="Nagaraj B">
-  <link rel="canonical" href="https://nagaraj0000b.github.io/">
+/* ---------- header ---------- */
+header.site{position:sticky;top:0;z-index:50;background:rgba(250,247,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:var(--max);margin:0 auto;padding:0 28px;height:64px;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:22px;font-weight:600}
+.brand-mark{width:32px;height:32px;background:var(--ink);color:var(--cream);border-radius:6px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.02em}
+.brand small{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.08em;font-weight:400;margin-left:2px}
+.nav-links{display:flex;gap:24px;margin-left:auto;font-size:14.5px}
+.nav-links a{text-decoration:none;color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{display:flex;align-items:center;gap:10px;margin-left:auto}
+.nav-links + .nav-cta{margin-left:0}
+.menu-btn{display:none;background:none;border:1px solid var(--line-2);border-radius:6px;padding:8px 11px;font-family:var(--mono);font-size:14px;cursor:pointer;color:var(--ink)}
+.mobile-menu{display:none;border-top:1px solid var(--line);padding:10px 28px 18px;background:var(--paper)}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:10px 0;text-decoration:none;color:var(--ink-2);border-bottom:1px solid var(--line)}
+@media(max-width:860px){.nav-links{display:none}.menu-btn{display:block}.nav-cta{margin-left:auto}.nav-cta .btn-ghost{display:none}}
 
-  <!-- Open Graph / social preview. -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://nagaraj0000b.github.io/">
-  <meta property="og:title" content="Nagaraj B — Backend systems, Android apps &amp; applied ML">
-  <meta property="og:description" content="Final-year CSE undergrad at IIIT Guwahati. Available for internships from January 2027.">
-  <meta property="og:image" content="https://nagaraj0000b.github.io/assets/og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Nagaraj B — final-year CSE undergrad who builds backend systems and applied ML projects.">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Nagaraj B — Backend systems, Android apps &amp; applied ML">
-  <meta name="twitter:description" content="Final-year CSE undergrad at IIIT Guwahati. Available for internships from January 2027.">
-  <meta name="twitter:image" content="https://nagaraj0000b.github.io/assets/og.png">
+/* ---------- hero ---------- */
+.hero{padding:76px 0 64px;border-top:none}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:start}
+.hero h1{font-size:clamp(42px,5.6vw,64px);margin:18px 0 20px}
+.hero .lead{font-size:19px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 30px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hero-meta div{padding:12px 18px 12px 0;margin-right:18px;border-right:1px solid var(--line)}
+.hero-meta div:last-child{border-right:none;margin-right:0}
+.hero-meta dt{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.hero-meta dd{font-family:var(--mono);font-size:15px;margin-top:2px}
+.hero-side{position:sticky;top:92px}
+.photo-card{border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden;box-shadow:0 18px 40px -18px rgba(28,25,21,.25)}
+.photo-card .photo{aspect-ratio:4/4.6;background:var(--paper-2);display:grid;place-items:center;position:relative;overflow:hidden}
+.photo-card .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.photo-card .monogram{font-family:var(--serif);font-size:96px;line-height:1;color:var(--ink);opacity:.92}
+.photo-card .photo-tag{position:absolute;left:14px;bottom:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;background:rgba(23,21,18,.86);color:var(--cream);padding:5px 9px;border-radius:4px}
+.photo-meta{padding:16px 18px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--line)}
+.photo-meta b{font-family:var(--serif);font-size:19px;font-weight:600}
+.photo-meta span{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.06em;text-align:right}
+.avail{margin-top:14px;border:1px solid var(--line);border-radius:10px;background:var(--accent-soft);padding:14px 16px;display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--ink-2)}
+.avail .dot{width:9px;height:9px;border-radius:50%;background:var(--good);margin-top:8px;flex:none;box-shadow:0 0 0 4px rgba(46,107,79,.15)}
+.avail b{color:var(--ink)}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-side{position:static}.photo-card .photo{aspect-ratio:4/3}}
 
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+/* ---------- stat strip ---------- */
+.stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:56px}
+.stat-strip div{background:var(--card);padding:20px 22px}
+.stat-strip b{display:block;font-family:var(--serif);font-size:28px;font-weight:500}
+.stat-strip span{font-size:13.5px;color:var(--muted);display:block;margin-top:2px}
+@media(max-width:900px){.stat-strip{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.stat-strip{grid-template-columns:1fr}}
 
-  <!-- Self-hosted type: Anthropic Serif (display), Anthropic Sans (UI/text), Anthropic Mono (labels). -->
-  <link rel="preload" href="assets/fonts/AnthropicSerifWebText.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="assets/fonts/AnthropicSansWebText.ttf" as="font" type="font/ttf" crossorigin>
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:start}
+.about-grid p + p{margin-top:16px;color:var(--ink-2)}
+.about-grid p strong{color:var(--ink)}
+.fact-card{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:22px}
+.fact-card h3{font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:14px}
+.fact-card dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.fact-card dl div:last-child{border-bottom:none}
+.fact-card dt{color:var(--muted)}
+.fact-card dd{font-weight:600;text-align:right}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:32px}}
 
-  <link rel="stylesheet" href="styles.css">
+/* ---------- work ---------- */
+.work-list{display:flex;flex-direction:column}
+.work-item{display:grid;grid-template-columns:72px 1fr;gap:28px;padding:44px 0;border-top:1px solid var(--line)}
+.work-item:first-child{padding-top:0;border-top:none}
+.work-item:last-child{padding-bottom:0}
+.work-index{font-family:var(--mono);font-size:13px;color:var(--accent);font-weight:600;padding-top:8px}
+.work-item h3{font-size:clamp(26px,3.4vw,36px);line-height:1.15}
+.work-item h3 a{text-decoration:none}
+.work-item h3 a:hover{color:var(--accent-dark);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line-2)}
+.work-tag{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ink-2);margin:6px 0 14px}
+.work-item p.desc{color:var(--muted);max-width:66ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chip{font-family:var(--mono);font-size:12.5px;border:1px solid var(--line-2);background:var(--card);border-radius:20px;padding:5px 12px;color:var(--ink-2)}
+.chip.featured{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.work-evidence{list-style:none;margin:6px 0 22px;max-width:68ch}
+.work-evidence li{padding:9px 0 9px 22px;border-bottom:1px dashed var(--line);font-size:15.5px;color:var(--ink-2);position:relative}
+.work-evidence li:last-child{border-bottom:none}
+.work-evidence li::before{content:"—";position:absolute;left:2px;color:var(--accent);font-family:var(--mono)}
+.work-evidence b{color:var(--ink)}
+.work-evidence .num{font-family:var(--mono);font-size:13.5px;color:var(--accent-dark);white-space:nowrap}
+.work-links{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.work-links .solo{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-left:auto}
+@media(max-width:640px){.work-item{grid-template-columns:1fr;gap:8px}.work-index{padding-top:0}.work-links .solo{margin-left:0}}
 
-  <script>
-    document.documentElement.classList.replace('no-js', 'js');
-    // If script.js fails to load or throws, reveal the page instead of leaving
-    // every reveal element hidden behind the .js styles.
-    window.__revealFallback = window.setTimeout(function () {
-      document.documentElement.classList.add('is-ready');
-      var nodes = document.querySelectorAll('[data-reveal]');
-      for (var i = 0; i < nodes.length; i += 1) { nodes[i].classList.add('is-in'); }
-    }, 3000);
-  </script>
-  <script src="script.js" defer></script>
+/* ---------- capabilities ---------- */
+.cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cap-card{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:24px}
+.cap-card h3{font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:14px}
+.cap-card ul{list-style:none}
+.cap-card li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px;color:var(--ink-2)}
+.cap-card li:last-child{border-bottom:none}
+.cap-card li code{font-family:var(--mono);font-size:13px;color:var(--accent-dark)}
+@media(max-width:900px){.cap-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cap-grid{grid-template-columns:1fr}}
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Nagaraj B",
-    "url": "https://nagaraj0000b.github.io/",
-    "email": "nagarajbenchamatti@gmail.com",
-    "jobTitle": "Computer Science undergraduate",
-    "affiliation": { "@type": "CollegeOrUniversity", "name": "IIIT Guwahati" },
-    "sameAs": [
-      "https://github.com/Nagaraj0000b",
-      "https://linkedin.com/in/nagarajb1",
-      "https://codeforces.com/profile/nagaraj14567"
-    ]
-  }
-  </script>
+/* ---------- journey ---------- */
+.timeline{list-style:none}
+.timeline li{display:grid;grid-template-columns:170px 1fr;gap:28px;padding:24px 0;border-top:1px solid var(--line)}
+.timeline li:first-child{padding-top:0;border-top:none}
+.timeline .when{font-family:var(--mono);font-size:13.5px;color:var(--muted);padding-top:5px}
+.timeline h3{font-size:22px;margin-bottom:5px}
+.timeline p{color:var(--muted);max-width:62ch}
+.honest{margin-top:28px;border:1px solid var(--line-2);background:var(--paper-2);border-left:4px solid var(--accent);border-radius:8px;padding:18px 20px;font-size:15px;color:var(--ink-2);max-width:760px}
+.honest b{color:var(--ink)}
+@media(max-width:640px){.timeline li{grid-template-columns:1fr;gap:4px}}
+
+/* ---------- notes ---------- */
+.notes-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.note-card{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:26px;display:flex;flex-direction:column}
+.note-card .n-num{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.1em}
+.note-card h3{font-size:23px;margin:10px 0 8px}
+.note-card p{color:var(--muted);font-size:15px}
+.note-card p code{font-family:var(--mono);font-size:13px;color:var(--accent-dark)}
+.note-card a.read{margin-top:auto;padding-top:18px;font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--accent-dark);border-bottom:1px solid var(--line-2);align-self:flex-start}
+.note-card a.read:hover{border-color:var(--accent-dark)}
+@media(max-width:820px){.notes-grid{grid-template-columns:1fr}}
+
+/* ---------- contact ---------- */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.contact-grid h2{font-size:clamp(36px,4.6vw,52px)}
+.contact-lead{color:var(--muted);font-size:18px;max-width:48ch;margin-top:12px}
+.contact-rows{margin-top:32px;border-top:1px solid var(--line)}
+.contact-rows div{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:15px 0;border-bottom:1px solid var(--line);font-size:15px}
+.contact-rows dt{color:var(--muted);font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.contact-rows dd{font-weight:600;text-align:right;overflow-wrap:anywhere}
+.contact-rows a{text-decoration:none;border-bottom:1px solid var(--line-2)}
+.contact-rows a:hover{color:var(--accent-dark);border-color:var(--accent-dark)}
+form.contact{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:26px}
+form.contact label{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+form.contact input,form.contact textarea{width:100%;margin-top:8px;padding:12px 13px;border:1px solid var(--line-2);border-radius:6px;background:var(--paper);font:inherit;font-size:15px;color:var(--ink)}
+form.contact input:focus,form.contact textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+form.contact textarea{min-height:130px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-note{font-size:13.5px;color:var(--muted);margin-top:12px}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:36px}.form-row{grid-template-columns:1fr}}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:44px 0 56px;background:var(--paper-2)}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.foot h2{font-size:30px;margin:0 0 8px}
+.foot p{color:var(--muted);max-width:52ch;font-size:15px}
+.foot .mono-links{display:flex;gap:18px;font-family:var(--mono);font-size:14px;flex-wrap:wrap}
+.foot .mono-links a{text-decoration:none;border-bottom:1px solid var(--line-2)}
+.foot .mono-links a:hover{color:var(--accent);border-color:var(--accent)}
+.copyright{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--faint);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
 </head>
-
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#work">Skip to selected work</a>
 
-  <header class="site-header" id="top">
-    <div class="progress" aria-hidden="true"><span class="progress__bar" data-progress></span></div>
-
-    <div class="topbar wrap">
-      <button class="monogram" type="button" aria-label="Replay the intro animation" title="Replay intro animation">
-        N<span class="monogram__dot" aria-hidden="true"></span>
-      </button>
-
-      <nav class="nav" aria-label="Primary">
-        <a class="nav__link" href="#projects">Projects</a>
-        <a class="nav__link" href="#achievements">Achievements</a>
-        <a class="nav__link" href="#skills">Skills</a>
-        <a class="nav__link" href="#contact">Contact</a>
-        <span class="nav__indicator" aria-hidden="true" data-nav-indicator></span>
-      </nav>
-
-      <div class="topbar__right">
-        <span class="status">
-          <span class="status__dot" aria-hidden="true"></span>
-          Open to internships · Jan 2027
-        </span>
-        <a class="btn btn--primary btn--sm" href="assets/Nagaraj-B-Resume.pdf" download="Nagaraj-B-Resume.pdf">
-          Resume
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
-          <span class="sr-only">Open menu</span>
-          <span class="menu-toggle__bars" aria-hidden="true"><i></i><i></i></span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Mobile sheet -->
-  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
-    <div class="mobile-menu__top">
-      <span class="monogram monogram--static" aria-hidden="true">N<span class="monogram__dot"></span></span>
-      <button class="mobile-menu__close" type="button" aria-label="Close menu">
-        <span aria-hidden="true">Close</span>
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      </button>
-    </div>
-    <nav class="mobile-menu__nav" aria-label="Mobile">
-      <a href="#projects"><span class="mono">01</span> Projects</a>
-      <a href="#achievements"><span class="mono">02</span> Achievements</a>
-      <a href="#skills"><span class="mono">03</span> Skills</a>
-      <a href="#contact"><span class="mono">04</span> Contact</a>
+<header class="site">
+  <div class="nav-in">
+    <a class="brand" href="#top"><span class="brand-mark">NB</span>Nagaraj B<small>IIIT Guwahati</small></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about">About</a><a href="#work">Work</a><a href="#capabilities">Capabilities</a><a href="#journey">Journey</a><a href="#notes">Notes</a><a href="#contact">Contact</a>
     </nav>
-    <div class="mobile-menu__foot">
-      <a href="mailto:nagarajbenchamatti@gmail.com">nagarajbenchamatti@gmail.com</a>
-      <div class="mobile-menu__social">
-        <a href="https://github.com/Nagaraj0000b" target="_blank" rel="me noopener">GitHub ↗</a>
-        <a href="https://linkedin.com/in/nagarajb1" target="_blank" rel="me noopener">LinkedIn ↗</a>
-      </div>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">menu</button>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/Nagaraj0000b" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn btn-primary btn-sm" href="assets/Nagaraj-B-Resume.pdf" download>Resume ↓</a>
     </div>
   </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a><a href="#work">Work</a><a href="#capabilities">Capabilities</a><a href="#journey">Journey</a><a href="#notes">Notes</a><a href="#contact">Contact</a>
+  </div>
+</header>
 
-  <main id="main" tabindex="-1">
-    <!-- ============================== Hero ============================== -->
-    <section class="hero" aria-labelledby="hero-title" data-hero>
-      <span class="hero__glow" aria-hidden="true"></span>
-      <span class="hero__grid" aria-hidden="true"></span>
-
-      <div class="hero__inner wrap">
-        <p class="eyebrow intro" style="--i:0">
-          IIIT Guwahati <span class="sep" aria-hidden="true">·</span> B.Tech CSE <span class="sep" aria-hidden="true">·</span> Class of 2027
-        </p>
-
-        <div class="hero__headline">
-          <h1 class="hero__title" id="hero-title">
-            <span class="line"><span class="line__in intro">Nagaraj B</span></span>
-          </h1>
-          <svg class="hero__spark intro" style="--i:2" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2 4.2 19.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-          </svg>
-        </div>
-
-        <div class="hero__grid-inner">
-          <div class="hero__lead">
-            <p class="hero__lede intro" style="--i:3">
-              Final-year CSE undergrad who builds backend systems and applied ML projects
-            </p>
-
-            <p class="hero__meta intro" style="--i:4">
-              <span class="status__dot" aria-hidden="true"></span>
-              Available for internships from January 2027
-            </p>
-
-            <div class="hero__actions intro" style="--i:5">
-              <a class="link link--icon" href="https://github.com/Nagaraj0000b" target="_blank" rel="me noopener">
-                <svg class="icon icon--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-                GitHub
-              </a>
-              <a class="link link--icon" href="https://linkedin.com/in/nagarajb1" target="_blank" rel="me noopener">
-                <svg class="icon icon--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
-                LinkedIn
-              </a>
-              <a class="link link--icon" href="mailto:nagarajbenchamatti@gmail.com">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m3.5 6 8.5 6.5L20.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-                Email
-              </a>
-              <a class="btn btn--primary" href="assets/Nagaraj-B-Resume.pdf" download="Nagaraj-B-Resume.pdf">
-                Download resume
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </a>
-            </div>
-          </div>
-
-          <dl class="hero__facts intro" style="--i:4">
-            <div>
-              <dt class="mono">Education</dt>
-              <dd>IIIT Guwahati · B.Tech CSE</dd>
-            </div>
-            <div>
-              <dt class="mono">Graduating</dt>
-              <dd>July 2027</dd>
-            </div>
-            <div>
-              <dt class="mono">Focus</dt>
-              <dd>Backend · Android · ML</dd>
-            </div>
-          </dl>
-        </div>
-
-        <a class="scroll-cue intro" style="--i:6" href="#projects">
-          <span class="mono">Scroll</span>
-          <span class="scroll-cue__line" aria-hidden="true"></span>
-        </a>
+<main id="top">
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">B.Tech CSE · IIIT Guwahati · 2023–2027</p>
+      <h1>I build <em>complete systems</em> — from the database to the screen.</h1>
+      <p class="lead">I'm Nagaraj B, a computer science student who ships end-to-end products rather than demos: a voice-first gig-worker app, a Delhi bus tracker built from a raw GPS feed, and a Redis-compatible server written from raw sockets. Every project below has public code and a live site — numbers included, limits stated.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#work">Selected work ↓</a>
+        <a class="btn btn-ghost" href="mailto:nagarajbenchamatti@gmail.com">Email me</a>
       </div>
-    </section>
-
-    <!-- Marquee strip (decorative, repeats forever) -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker__track">
-        <div class="ticker__group">
-          <span>Backend systems</span><span class="ticker__star">✳</span>
-          <span>Android apps</span><span class="ticker__star">✳</span>
-          <span>Applied ML</span><span class="ticker__star">✳</span>
-          <span>IIIT Guwahati</span><span class="ticker__star">✳</span>
-          <span>Open to internships · Jan 2027</span><span class="ticker__star">✳</span>
+      <dl class="hero-meta">
+        <div><dt>Based</dt><dd>Guwahati, India</dd></div>
+        <div><dt>Focus</dt><dd>Full-stack · Mobile</dd></div>
+        <div><dt>Open to</dt><dd>Remote roles</dd></div>
+      </dl>
+    </div>
+    <aside class="hero-side" aria-label="About Nagaraj B">
+      <!-- PHOTO: drop a file named photo.jpg next to this index.html and it appears here automatically. -->
+      <figure class="photo-card">
+        <div class="photo">
+          <span class="monogram" aria-hidden="true">NB</span>
+          <img src="photo.jpg" alt="Portrait of Nagaraj B" onerror="this.remove()">
+          <span class="photo-tag">Nagaraj B — Guwahati</span>
         </div>
-        <div class="ticker__group">
-          <span>Backend systems</span><span class="ticker__star">✳</span>
-          <span>Android apps</span><span class="ticker__star">✳</span>
-          <span>Applied ML</span><span class="ticker__star">✳</span>
-          <span>IIIT Guwahati</span><span class="ticker__star">✳</span>
-          <span>Open to internships · Jan 2027</span><span class="ticker__star">✳</span>
-        </div>
+        <figcaption class="photo-meta">
+          <b>Nagaraj B</b>
+          <span>SOFTWARE<br>ENGINEER</span>
+        </figcaption>
+      </figure>
+      <div class="avail">
+        <span class="dot" aria-hidden="true"></span>
+        <p><b>Available to start remote roles immediately.</b> Looking for teams that ship real products — not just tutorials.</p>
       </div>
+    </aside>
+  </div>
+  <div class="wrap">
+    <div class="stat-strip reveal" aria-label="Selected measured results">
+      <div><b>600+</b><span>DSA problems solved — 400+ on LeetCode</span></div>
+      <div><b>~173,600</b><span>GET ops/sec measured on Kvix with redis-benchmark</span></div>
+      <div><b>9.73M</b><span>stop passages processed in the Delhi bus pipeline</span></div>
+      <div><b>3</b><span>end-to-end products, shipped solo, code public</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">01 — About</p>
+      <h2>Student. Builder. <em>Nothing half-finished on purpose.</em></h2>
+    </div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>Most student projects stop at the happy path. Mine don't — because that's where the actual engineering starts. <strong>Saarthi</strong> has to understand noisy, code-mixed voice input without guessing at someone's earnings. <strong>Where Is My Bus</strong> has to say "I don't know" when Delhi's GPS feed goes quiet, instead of inventing a bus. <strong>Kvix</strong> has to survive <code>kill -9</code> and come back with the data intact.</p>
+        <p style="margin-top:16px">I work across the whole stack — Kotlin and Flutter on mobile, Node and FastAPI on the back end, PostgreSQL/PostGIS and MongoDB underneath, and C++ when I want to see exactly what's happening. I document tradeoffs and limits in the open, on the project pages themselves. If a number on this page isn't measured, I say so.</p>
+        <p style="margin-top:16px">Currently in my third year at IIIT Guwahati, available for remote roles. The fastest way to judge me is not this page — it's the code and live sites linked below.</p>
+      </div>
+      <aside class="fact-card reveal" aria-label="Quick facts">
+        <h3>Quick facts</h3>
+        <dl>
+          <div><dt>Education</dt><dd>IIIT Guwahati, B.Tech CSE</dd></div>
+          <div><dt>Years</dt><dd>2023 — 2027</dd></div>
+          <div><dt>CGPA</dt><dd>7.01</dd></div>
+          <div><dt>Location</dt><dd>Guwahati, Assam</dd></div>
+          <div><dt>Availability</dt><dd>Remote, immediately</dd></div>
+          <div><dt>Strongest in</dt><dd>React Native · Node.js · C++</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">02 — Selected work</p>
+      <h2>Three products, <em>built end to end.</em></h2>
+      <p class="lead">Each one: a real problem, a system behind it, and a live page you can click through. Code is public. So are the benchmarks and the known limits.</p>
     </div>
 
-    <!-- ============================ Projects ============================ -->
-    <section class="section" id="projects" aria-labelledby="projects-title">
-      <div class="wrap">
-        <header class="section__head" data-reveal="mask">
-          <p class="eyebrow">01 <span class="sep" aria-hidden="true">—</span> Selected work</p>
-          <div class="section__title-row">
-            <h2 class="section__title" id="projects-title">Projects</h2>
-            <span class="section__count mono">Three builds</span>
+    <div class="work-list">
+      <!-- Saarthi -->
+      <article class="work-item reveal">
+        <span class="work-index">01</span>
+        <div>
+          <h3><a href="https://nagaraj0000b.github.io/Saarthi-Ai/" target="_blank" rel="noopener">Saarthi — voice-first companion for gig workers</a></h3>
+          <p class="work-tag">Hold the mic, talk like a friend. It writes the shift down.</p>
+          <p class="desc">An Android app for delivery riders and drivers who can't type between orders. A 30-second voice check-in is transcribed, translated and extracted into an earnings ledger, then ranked against live weather and traffic to say which platform pays best right now — with burnout-risk nudges that respect quiet hours.</p>
+          <div class="chips">
+            <span class="chip featured">Kotlin · Jetpack Compose</span><span class="chip">Node.js · Express 5</span><span class="chip">Python · FastAPI</span><span class="chip">MongoDB</span><span class="chip">LangGraph</span><span class="chip">XGBoost</span>
           </div>
-        </header>
-
-        <!-- KVix — featured -->
-        <article class="project project--feature" data-tilt data-reveal>
-          <div class="project__visual">
-            <figure class="shot">
-              <!-- SCREENSHOT SLOT: replace this SVG with a real 16:10 screenshot (see README). -->
-              <img src="assets/shots/kvix.svg" width="1200" height="750"
-                   alt="Screenshot placeholder for KVix — an in-memory key-value server"
-                   loading="eager" fetchpriority="high" decoding="async" data-shot>
-              <figcaption class="shot__fallback" hidden>Screenshot missing — add <code>assets/shots/kvix.png</code></figcaption>
-            </figure>
-          </div>
-
-          <div class="project__body">
-            <div class="project__meta">
-              <span class="project__index mono">01</span>
-              <ul class="tags" aria-label="KVix technologies">
-                <li class="tag">C++</li>
-                <li class="tag">Redis RESP</li>
-                <li class="tag">epoll</li>
-              </ul>
-            </div>
-            <h3 class="project__name">KVix</h3>
-            <p class="project__desc">
-              In-memory key-value server in C++ with Redis protocol support; 173.6K GET requests/sec at 0.12 ms latency; snapshots and write-ahead-log replay for crash recovery; LRU eviction and TTL expiry.
-            </p>
-            <div class="project__links">
-              <a class="link link--arrow" href="https://github.com/Nagaraj0000b/Kvix" target="_blank" rel="noopener" aria-label="KVix on GitHub">
-                GitHub <span aria-hidden="true">↗</span>
-              </a>
-              <!-- DEMO SLOT: replace href="#" with your demo clip URL. -->
-              <a class="link link--demo" href="#" data-demo="KVix" aria-label="Watch the KVix demo clip">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-                Demo clip
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <div class="projects-grid">
-          <!-- Where Is My Bus -->
-          <article class="project" data-tilt data-reveal style="--d:1">
-            <div class="project__visual">
-              <figure class="shot">
-                <!-- SCREENSHOT SLOT: replace with assets/shots/where-is-my-bus.png -->
-                <img src="assets/shots/where-is-my-bus.svg" width="1200" height="750"
-                     alt="Screenshot placeholder for Where Is My Bus — an offline-first Delhi bus planner"
-                     loading="lazy" decoding="async" data-shot>
-                <figcaption class="shot__fallback" hidden>Screenshot missing — add <code>assets/shots/where-is-my-bus.png</code></figcaption>
-              </figure>
-            </div>
-            <div class="project__body">
-              <div class="project__meta">
-                <span class="project__index mono">02</span>
-                <ul class="tags" aria-label="Where Is My Bus technologies">
-                  <li class="tag">Flutter</li>
-                  <li class="tag">Fastify</li>
-                  <li class="tag">TypeScript</li>
-                  <li class="tag">PostgreSQL/PostGIS</li>
-                </ul>
-              </div>
-              <h3 class="project__name">Where Is My Bus</h3>
-              <p class="project__desc">
-                Offline-first Delhi bus journey planner; Flutter app, Fastify/TypeScript backend, PostgreSQL/PostGIS; GPS map-matching pipeline; arrival estimates from weekday/weekend models.
-              </p>
-              <div class="project__links">
-                <a class="link link--arrow" href="https://github.com/Nagaraj0000b/where-is-my-bus" target="_blank" rel="noopener" aria-label="Where Is My Bus on GitHub">
-                  GitHub <span aria-hidden="true">↗</span>
-                </a>
-                <a class="link link--demo" href="#" data-demo="Where Is My Bus" aria-label="Watch the Where Is My Bus demo clip">
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-                  Demo clip
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Saarthi -->
-          <article class="project" data-tilt data-reveal style="--d:2">
-            <div class="project__visual">
-              <figure class="shot">
-                <!-- SCREENSHOT SLOT: replace with assets/shots/saarthi.png -->
-                <img src="assets/shots/saarthi.svg" width="1200" height="750"
-                     alt="Screenshot placeholder for Saarthi — a voice-first Android app for gig workers"
-                     loading="lazy" decoding="async" data-shot>
-                <figcaption class="shot__fallback" hidden>Screenshot missing — add <code>assets/shots/saarthi.png</code></figcaption>
-              </figure>
-            </div>
-            <div class="project__body">
-              <div class="project__meta">
-                <span class="project__index mono">03</span>
-                <ul class="tags" aria-label="Saarthi technologies">
-                  <li class="tag">Kotlin</li>
-                  <li class="tag">Node.js/Express</li>
-                  <li class="tag">FastAPI</li>
-                  <li class="tag">XGBoost</li>
-                </ul>
-              </div>
-              <h3 class="project__name">Saarthi</h3>
-              <p class="project__desc">
-                Voice-first Android app for gig workers; Kotlin app with Node.js/Express and Python FastAPI services; check-ins in 14 languages; XGBoost earnings and burnout-risk models trained on 50,000 synthetic records, with rule-based fallbacks when the ML service is down.
-              </p>
-              <div class="project__links">
-                <a class="link link--arrow" href="https://github.com/Nagaraj0000b/Saarthi-Ai" target="_blank" rel="noopener" aria-label="Saarthi on GitHub">
-                  GitHub <span aria-hidden="true">↗</span>
-                </a>
-                <a class="link link--demo" href="#" data-demo="Saarthi" aria-label="Watch the Saarthi demo clip">
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-                  Demo clip
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================== Achievements ========================== -->
-    <section class="section section--band" id="achievements" aria-labelledby="achievements-title">
-      <div class="wrap">
-        <header class="section__head" data-reveal="mask">
-          <p class="eyebrow">02 <span class="sep" aria-hidden="true">—</span> Track record</p>
-          <h2 class="section__title" id="achievements-title">Achievements</h2>
-        </header>
-
-        <ul class="stats">
-          <li class="stat" data-reveal style="--d:0">
-            <p class="stat__value">
-              <span data-count="600" data-suffix="+" aria-hidden="true">600+</span>
-              <span class="sr-only">600+</span>
-            </p>
-            <p class="stat__label">DSA problems solved</p>
-            <p class="stat__sub">
-              including <a href="https://leetcode.com/u/Nagaraj00B/" target="_blank" rel="noopener"><span data-count="400" data-suffix="+" aria-hidden="true">400+</span><span class="sr-only">400+</span> on LeetCode</a>
-            </p>
-          </li>
-
-          <li class="stat" data-reveal style="--d:1">
-            <p class="stat__value">
-              <span aria-hidden="true">3<span class="star">★</span></span>
-              <span class="sr-only">3 star</span>
-            </p>
-            <p class="stat__label">CodeChef</p>
-            <p class="stat__sub">
-              rating <span data-count="1715" aria-hidden="true">1715</span><span class="sr-only">1715</span>
-              <span class="stat__sep" aria-hidden="true">·</span>
-              <a href="https://www.codechef.com/users/nagaraj23b" target="_blank" rel="noopener">@nagaraj23b</a>
-            </p>
-          </li>
-
-          <li class="stat" data-reveal style="--d:2">
-            <p class="stat__value stat__value--rank">Pupil</p>
-            <p class="stat__label">Codeforces</p>
-            <p class="stat__sub">
-              rating <span data-count="1309" aria-hidden="true">1309</span><span class="sr-only">1309</span>
-              <span class="stat__sep" aria-hidden="true">·</span>
-              <a href="https://codeforces.com/profile/nagaraj14567" target="_blank" rel="noopener">@nagaraj14567</a>
-            </p>
-          </li>
-
-          <li class="stat" data-reveal style="--d:3">
-            <p class="stat__value">
-              <span data-count="8" data-decimals="1" aria-hidden="true">8.0</span>
-              <span class="sr-only">8.0</span>
-            </p>
-            <p class="stat__label">Flipkart GRiD</p>
-            <p class="stat__sub">semi-finalist</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============================= Skills ============================= -->
-    <section class="section" id="skills" aria-labelledby="skills-title">
-      <div class="wrap">
-        <header class="section__head" data-reveal="mask">
-          <p class="eyebrow">03 <span class="sep" aria-hidden="true">—</span> Toolkit</p>
-          <h2 class="section__title" id="skills-title">Skills</h2>
-        </header>
-
-        <div class="skills">
-          <div class="skill-row" data-reveal="left" style="--d:0">
-            <h3 class="skill-row__label mono">Languages</h3>
-            <ul class="chips">
-              <li class="chip">C++</li>
-              <li class="chip">Python</li>
-              <li class="chip">TypeScript/JavaScript</li>
-              <li class="chip">Kotlin</li>
-              <li class="chip">SQL</li>
-            </ul>
-          </div>
-
-          <div class="skill-row" data-reveal="right" style="--d:1">
-            <h3 class="skill-row__label mono">Backend &amp; Web</h3>
-            <ul class="chips">
-              <li class="chip">Node.js</li>
-              <li class="chip">FastAPI</li>
-              <li class="chip">React</li>
-            </ul>
-          </div>
-
-          <div class="skill-row" data-reveal="left" style="--d:2">
-            <h3 class="skill-row__label mono">AI &amp; ML</h3>
-            <ul class="chips">
-              <li class="chip">Scikit-learn</li>
-              <li class="chip">Pandas</li>
-              <li class="chip">NumPy</li>
-              <li class="chip">XGBoost</li>
-            </ul>
-          </div>
-
-          <div class="skill-row" data-reveal="right" style="--d:3">
-            <h3 class="skill-row__label mono">Databases</h3>
-            <ul class="chips">
-              <li class="chip">PostgreSQL</li>
-              <li class="chip">MongoDB</li>
-              <li class="chip">Redis</li>
-            </ul>
-          </div>
-
-          <div class="skill-row" data-reveal="left" style="--d:4">
-            <h3 class="skill-row__label mono">Tooling</h3>
-            <ul class="chips">
-              <li class="chip">Docker</li>
-              <li class="chip">Git</li>
-              <li class="chip">Linux</li>
-            </ul>
+          <ul class="work-evidence">
+            <li>Deterministic <b>6-step LangGraph check-in</b> (greet → mood → platform → earnings → hours → summary) instead of free-form LLM responses — noisy speech needs a predictable, debuggable flow.</li>
+            <li><b>XGBoost model</b> trained on <span class="num">50,000</span> synthetic records across <span class="num">26 platforms, 6 cities</span> — 17 features, with transparent rule-based fallback if the ML service is down.</li>
+            <li>Voice in <span class="num">14 languages</span> via Google Speech-to-Text / Translate / TTS, with a throttled notification engine (quiet hours, per-type cooldowns, daily cap).</li>
+            <li>Measured honestly: <span class="num">90 / 101</span> Jest tests passing, <span class="num">71 commits</span>, training data labelled as synthetic on the page itself.</li>
+          </ul>
+          <div class="work-links">
+            <a class="btn btn-primary btn-sm" href="https://nagaraj0000b.github.io/Saarthi-Ai/" target="_blank" rel="noopener">Live site ↗</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/Nagaraj0000b/Saarthi-Ai" target="_blank" rel="noopener">GitHub ↗</a>
+            <span class="solo">Solo — app, API, ML engine</span>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </article>
 
-  <!-- ============================= Footer ============================= -->
-  <footer class="site-footer" id="contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      <p class="eyebrow" data-reveal>04 <span class="sep" aria-hidden="true">—</span> Contact</p>
-      <h2 class="sr-only" id="contact-title">Contact</h2>
-
-      <a class="footer__mail" href="mailto:nagarajbenchamatti@gmail.com" data-reveal="mask">
-        nagarajbenchamatti@gmail.com
-        <span class="footer__mail-arrow" aria-hidden="true">↗</span>
-      </a>
-
-      <div class="footer__row" data-reveal>
-        <ul class="footer__socials">
-          <li><a href="https://github.com/Nagaraj0000b" target="_blank" rel="me noopener">GitHub ↗</a></li>
-          <li><a href="https://linkedin.com/in/nagarajb1" target="_blank" rel="me noopener">LinkedIn ↗</a></li>
-          <li><a href="mailto:nagarajbenchamatti@gmail.com">Email ↗</a></li>
-          <li><a href="assets/Nagaraj-B-Resume.pdf" download="Nagaraj-B-Resume.pdf">Resume ↗</a></li>
-        </ul>
-
-        <div class="footer__tools">
-          <button class="motion-toggle" type="button" role="switch" aria-checked="false" data-motion-toggle>
-            <span class="motion-toggle__dot" aria-hidden="true"></span>
-            <span>Reduce motion</span>
-          </button>
-          <a class="to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      <!-- Where Is My Bus -->
+      <article class="work-item reveal">
+        <span class="work-index">02</span>
+        <div>
+          <h3><a href="https://nagaraj0000b.github.io/where-is-my-bus-app/" target="_blank" rel="noopener">Where Is My Bus — Delhi bus arrivals, as honest ranges</a></h3>
+          <p class="work-tag">"In 8 to 12 minutes" — never a single invented number.</p>
+          <p class="desc">Delhi's open transit feed gives a GPS dot, sometimes, with speed hardcoded to zero and no ETA at all. This app records the raw feed, map-matches every position to its route shape, learns segment travel times by hour and day type, and answers with an arrival range plus the source of every number. When the feed drops, it steps down through four tiers and says so.</p>
+          <div class="chips">
+            <span class="chip featured">Flutter · Riverpod</span><span class="chip">Fastify · TypeScript</span><span class="chip">PostgreSQL · PostGIS</span><span class="chip">SQLite offline pack</span><span class="chip">GTFS / GTFS-Realtime</span>
+          </div>
+          <ul class="work-evidence">
+            <li>Recorded the OTD Delhi feed every <span class="num">10 seconds</span> for a week; cleaned invalid GPS (speed &gt; 90 km/h, backward jumps) and extracted <span class="num">9.73M</span> stop passages after PostGIS map-matching.</li>
+            <li>Arrival windows learned by hour and weekday/weekend, validated with <b>leave-one-day-out cross-validation</b> — and refused, not guessed, outside the observed hours.</li>
+            <li>Planner ranks journeys by <b>total</b> time (walk + wait + ride), not ride time alone, and works offline from a <span class="num">12.2 MB</span> on-device pack for routes and stops.</li>
+            <li>Verification in the open: <span class="num">24</span> ETA checks, <span class="num">52</span> journey checks, <span class="num">343</span> location-proof checks, <span class="num">134</span> end-to-end HTTP checks.</li>
+          </ul>
+          <div class="work-links">
+            <a class="btn btn-primary btn-sm" href="https://nagaraj0000b.github.io/where-is-my-bus-app/" target="_blank" rel="noopener">Live site ↗</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/Nagaraj0000b/where-is-my-bus-app" target="_blank" rel="noopener">GitHub ↗</a>
+            <span class="solo">Solo — pipeline, API, app</span>
+          </div>
         </div>
-      </div>
+      </article>
 
-      <div class="footer__base" data-reveal>
-        <p>Built by Nagaraj B</p>
-        <p class="mono">IIIT Guwahati <span aria-hidden="true">·</span> <span data-year>2026</span></p>
-      </div>
+      <!-- Kvix -->
+      <article class="work-item reveal">
+        <span class="work-index">03</span>
+        <div>
+          <h3><a href="https://nagaraj0000b.github.io/Kvix/" target="_blank" rel="noopener">Kvix — a Redis-compatible cache, from raw sockets</a></h3>
+          <p class="work-tag">No framework. Just sockets, epoll and a hand-written RESP parser.</p>
+          <p class="desc">A single-threaded, in-memory key-value server written from scratch in C++17. It speaks the real Redis wire protocol, so redis-cli and redis-benchmark work against it unmodified — TTL, O(1) LRU eviction, AOF + snapshot persistence, and crash recovery included.</p>
+          <div class="chips">
+            <span class="chip featured">C++17</span><span class="chip">epoll · raw sockets</span><span class="chip">RESP protocol</span><span class="chip">AOF + snapshots</span>
+          </div>
+          <ul class="work-evidence">
+            <li><b>~173,600 GET ops/sec</b> at <span class="num">0.12 ms</span> median, measured with the real <code>redis-benchmark</code> (50 connections, WSL2) — and the <span class="num">~860×</span> gap to writes explained, not hidden: one <code>fsync</code> per SET.</li>
+            <li>Five layers, one thread: net → protocol → command → store → persistence. <b>11 commands</b>, one class each, partial and pipelined commands reassembled per connection.</li>
+            <li>Durable writes: <code>fsync</code> to the append-only log <b>before</b> replying <code>+OK</code>; recovery = snapshot + AOF replay, verified after <code>kill -9</code>.</li>
+            <li><b>O(1) LRU</b> from a hash map plus doubly linked list with cached iterators, plus lazy + active TTL expiry. Limits documented on the page — 5-key cap included.</li>
+          </ul>
+          <div class="work-links">
+            <a class="btn btn-primary btn-sm" href="https://nagaraj0000b.github.io/Kvix/" target="_blank" rel="noopener">Live site ↗</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/Nagaraj0000b/Kvix" target="_blank" rel="noopener">GitHub ↗</a>
+            <span class="solo">Solo — server, benchmarks, docs</span>
+          </div>
+        </div>
+      </article>
     </div>
-  </footer>
+  </div>
+</section>
 
-  <div class="toast" role="status" aria-live="polite" data-toast></div>
+<!-- ============ CAPABILITIES ============ -->
+<section id="capabilities">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">03 — Capabilities</p>
+      <h2>What I work with, <em>without the skill bars.</em></h2>
+      <p class="lead">No percentages, no invented proficiency levels. The projects above are the evidence; this is just the toolbox.</p>
+    </div>
+    <div class="cap-grid reveal">
+      <div class="cap-card"><h3>Languages</h3><ul>
+        <li><code>JavaScript</code> · <code>TypeScript</code></li><li><code>Python</code></li><li><code>C++</code> · <code>Java</code></li><li><code>SQL</code> · HTML / CSS</li>
+      </ul></div>
+      <div class="cap-card"><h3>Frontend &amp; Mobile</h3><ul>
+        <li>React Native · Expo · React.js</li><li>Flutter · Kotlin · Android / iOS</li><li>Material Design 3 · Zustand</li><li>Firebase Auth · Cloud Firestore</li>
+      </ul></div>
+      <div class="cap-card"><h3>Backend &amp; APIs</h3><ul>
+        <li>Node.js · Express · Fastify</li><li>FastAPI · REST APIs</li><li>LangGraph · Gemini (Vertex AI)</li><li>Docker · Linux</li>
+      </ul></div>
+      <div class="cap-card"><h3>Data</h3><ul>
+        <li>MongoDB · MySQL</li><li>PostgreSQL / PostGIS</li><li>SQLite · Redis</li>
+      </ul></div>
+      <div class="cap-card"><h3>AI &amp; ML</h3><ul>
+        <li>XGBoost · Scikit-learn</li><li>Pandas · NumPy</li><li>Classification · Model evaluation</li><li>Google Speech-to-Text / TTS</li>
+      </ul></div>
+      <div class="cap-card"><h3>Foundations</h3><ul>
+        <li>Data Structures &amp; Algorithms</li><li>OOP · DBMS · Operating Systems</li><li>Computer Networks</li><li>System Design · Git / GitHub</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
 
-  <noscript>
-    <style>
-      .js [data-reveal], .js .intro { opacity: 1 !important; transform: none !important; clip-path: none !important; }
-      .menu-toggle { display: none !important; }
-    </style>
-  </noscript>
+<!-- ============ JOURNEY ============ -->
+<section id="journey">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">04 — Journey</p>
+      <h2>Education, contests, <em>and the proof that I practice.</em></h2>
+    </div>
+    <ol class="timeline reveal">
+      <li>
+        <span class="when">2023 — 2027</span>
+        <div><h3>B.Tech, Computer Science &amp; Engineering</h3><p>Indian Institute of Information Technology, Guwahati. CGPA 7.01. Coursework in data structures, operating systems, DBMS, computer networks and system design — applied directly in the projects above, not just studied.</p></div>
+      </li>
+      <li>
+        <span class="when">Flipkart GRiD 8.0</span>
+        <div><h3>Semi-finalist</h3><p>Reached the semi-finals of Flipkart's national-level engineering competition — one of the strongest signals I have of working under pressure with an unfamiliar problem.</p></div>
+      </li>
+      <li>
+        <span class="when">Ongoing</span>
+        <div><h3>600+ problems, three platforms</h3><p>600+ DSA problems solved across platforms (Codolio), including 400+ on LeetCode. CodeChef 3-star, rating 1715. Codeforces rating 1319. Daily practice, kept up alongside building full products.</p></div>
+      </li>
+    </ol>
+    <p class="honest reveal"><b>Honest note:</b> I have no professional employment yet — I'm a student, and this page doesn't pretend otherwise. What I do have is three shipped, public, end-to-end products with code, live sites, benchmarks and documented limits. If you want evidence, start there.</p>
+  </div>
+</section>
+
+<!-- ============ NOTES ============ -->
+<section id="notes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">05 — Notes</p>
+      <h2>Decisions I've made, <em>and what they cost.</em></h2>
+      <p class="lead">Short notes distilled from the project pages — the tradeoffs I'd defend in an interview, with the reasoning left in.</p>
+    </div>
+    <div class="notes-grid">
+      <article class="note-card reveal">
+        <p class="n-num">NOTE 01</p>
+        <h3>Ranges are more honest than ETAs</h3>
+        <p>Delhi's feed has no ETA, no speed, and half its "live" answers empty. A single minute would be a guess dressed as a fact — so Where Is My Bus answers with a range, a confidence, and a plain-language basis. The estimate and its range are one object in the API, so a screen can't accidentally show the number alone.</p>
+        <a class="read" href="https://nagaraj0000b.github.io/where-is-my-bus-app/#why" target="_blank" rel="noopener">Read it on the project page ↗</a>
+      </article>
+      <article class="note-card reveal">
+        <p class="n-num">NOTE 02</p>
+        <h3>One fsync is the whole performance story</h3>
+        <p>Kvix serves ~173,600 GETs/sec and ~201 SETs/sec. The difference isn't the algorithm — it's that every write is <code>fsync</code>'d to the AOF before replying <code>+OK</code>. Durability bought with throughput, measured with redis-benchmark and written up, including the planned <code>everysec</code> fix and its ~1s crash cost.</p>
+        <a class="read" href="https://nagaraj0000b.github.io/Kvix/#benchmarks" target="_blank" rel="noopener">See the benchmarks ↗</a>
+      </article>
+      <article class="note-card reveal">
+        <p class="n-num">NOTE 03</p>
+        <h3>Deterministic flows beat free-form agents for noisy input</h3>
+        <p>Saarthi's voice input is speech, translated, code-mixed. A free-form agent might wander off or invent an amount. A fixed six-step LangGraph state machine asks the same questions every time, validates every step, and never guesses at earnings — predictable enough to debug, boring enough to trust.</p>
+        <a class="read" href="https://nagaraj0000b.github.io/Saarthi-Ai/#how" target="_blank" rel="noopener">See how it works ↗</a>
+      </article>
+      <article class="note-card reveal">
+        <p class="n-num">NOTE 04</p>
+        <h3>No timer per key</h3>
+        <p>A million TTL timers is a million things to maintain. Kvix checks expiry lazily on access, plus a periodic sweep driven by the <code>epoll_wait</code> timeout — no extra thread. The tradeoff is stated plainly: under continuous load, cold expired keys wait until they're accessed.</p>
+        <a class="read" href="https://nagaraj0000b.github.io/Kvix/#decisions" target="_blank" rel="noopener">Read the decision ↗</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <p class="eyebrow">06 — Contact</p>
+      <h2>Let's talk.</h2>
+      <p class="contact-lead">Remote roles, internships, or a project worth building properly — my inbox is open. Email is the fastest way to reach me; I reply within a day or two.</p>
+      <dl class="contact-rows">
+        <div><dt>Email</dt><dd><a href="mailto:nagarajbenchamatti@gmail.com">nagarajbenchamatti@gmail.com</a></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+919740842826">+91 97408 42826</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/nagarajb1" target="_blank" rel="noopener">linkedin.com/in/nagarajb1 ↗</a></dd></div>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/Nagaraj0000b" target="_blank" rel="noopener">github.com/Nagaraj0000b ↗</a></dd></div>
+        <div><dt>Location</dt><dd>Guwahati, Assam, India — remote-friendly</dd></div>
+      </dl>
+    </div>
+    <form class="contact reveal" id="contactForm" novalidate>
+      <label>Name <input type="text" name="name" id="fName" autocomplete="name" required></label>
+      <label>Your email <input type="email" name="email" id="fEmail" autocomplete="email" required></label>
+      <label>Message <textarea name="message" id="fMessage" required placeholder="Role, project, or just say hello — anything goes."></textarea></label>
+      <button class="btn btn-primary" type="submit">Open in your mail app →</button>
+      <p class="form-note">No backend, no tracking — this opens a draft in your own email client, addressed to me. Prefer to write directly? <a href="mailto:nagarajbenchamatti@gmail.com">nagarajbenchamatti@gmail.com</a></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h2>Nagaraj B</h2>
+        <p>Computer science student at IIIT Guwahati building complete systems — mobile, back end, data and the pages that explain them. Available to start remote roles immediately.</p>
+      </div>
+      <nav class="mono-links" aria-label="Footer">
+        <a href="#work">Work</a>
+        <a href="https://github.com/Nagaraj0000b" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://linkedin.com/in/nagarajb1" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="#top">Back to top ↑</a>
+      </nav>
+    </div>
+    <div class="copyright">
+      <span>© <span id="year">2026</span> Nagaraj B. Built with plain HTML, CSS and JavaScript — no framework, no build step. Hosted on GitHub Pages.</span>
+      <span>Project numbers quoted as measured; limits stated on each project page.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* Year */
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* Mobile menu */
+var menuBtn = document.getElementById("menuBtn");
+var mobileMenu = document.getElementById("mobileMenu");
+menuBtn.addEventListener("click", function () {
+  var open = mobileMenu.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open);
+});
+mobileMenu.querySelectorAll("a").forEach(function (a) {
+  a.addEventListener("click", function () { mobileMenu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); });
+});
+
+/* Reveal on scroll */
+if ("IntersectionObserver" in window) {
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+} else {
+  document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+}
+
+/* Contact form -> mailto draft (no backend) */
+document.getElementById("contactForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var name = document.getElementById("fName").value.trim();
+  var email = document.getElementById("fEmail").value.trim();
+  var msg = document.getElementById("fMessage").value.trim();
+  if (!name || !email || !msg) {
+    alert("Please fill in your name, email and a message first.");
+    return;
+  }
+  var subject = encodeURIComponent("Portfolio enquiry from " + name);
+  var body = encodeURIComponent(msg + "\n\n— " + name + "\n" + email);
+  window.location.href = "mailto:nagarajbenchamatti@gmail.com?subject=" + subject + "&body=" + body;
+});
+</script>
 </body>
 </html>
